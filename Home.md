@@ -1,6 +1,6 @@
 # Hotline Protocol
 Documentation of the Hotline Protocol.
 
-Hotline Tracker Protocol
+[[Link Text|HotlineTrackerProtocol]]
 
 _More to come..._
