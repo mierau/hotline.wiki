@@ -27,7 +27,7 @@ Error Code | 4 | 0 = OK, non‑zero = reject/close.
 
 On error, both sides close the connection.
 
-## Transactions (Framing & Parameters)
+## Transactions
 
 After the handshake, **everything** is a transaction. Each has a small header, followed by an optional parameter list. Large payloads can be split across multiple transaction parts.
 
