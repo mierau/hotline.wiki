@@ -20,7 +20,42 @@ After TCP connect, the client and server exchange short "hello" records to asser
 
 ### Server → Client (Hello)
 
-| Field | Bytes | Notes |
-|-------|-------|-------|
-| Protocol ID | 4 | ASCII 'TRTP' (0x54525450) |
-| Error Code | 4 | 0 = OK, non‑zero = reject/close. |
+Field | Bytes | Notes
+-- | -- | --
+Protocol ID | 4 | ASCII 'TRTP' (0x54525450)
+Error Code | 4 | 0 = OK, non‑zero = reject/close.
+
+On error, both sides close the connection.
+
+## Transactions (Framing & Parameters)
+
+After the handshake, **everything** is a transaction. Each has a small header, followed by an optional parameter list. Large payloads can be split across multiple transaction parts.
+
+### Transaction Header
+Field | Bytes | Notes
+-- | -- | --
+Flags | 1 | Reserved; send 0.
+Is Reply | 1 | 0 = request, 1 = reply.
+Type | 2 | Operation code (see §5).
+ID | 4 | Non‑zero client‑chosen transaction ID.
+Error Code | 4 | Used in replies (0 = OK).
+Total Size | 4 | Size of all data (all parts).
+Data Size | 4 | Size of data in **this** part (supports splitting).
+
+## Parameter List (Optional)
+
+If a transaction carries parameters, the data section begins with:
+
+Field | Bytes | Notes
+-- | -- | --
+Number of Parameters | 2 | Count of parameter records to follow.
+
+Followed by **N** parameter records, each:
+
+Field | Bytes | Notes
+-- | -- | --
+Field ID | 2 | See §4.
+Field Size | 2 | Length of field data.
+Field Data | ~ | Field bytes.
+
+**Types**. Field data is one of: **Integer**, **String**, **Binary**. Integer fields are unsigned; values that fit in 16 bits are sent as 16‑bit, otherwise 32‑bit. Strings are 8‑bit ASCII.
