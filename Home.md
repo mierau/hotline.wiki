@@ -14,4 +14,5 @@ Enter this project. This is an attempt, in a sense, to remaster the Hotline expe
 
 Documentation on the Hotline protocol:
 - [[Tracker Protocol|Hotline Tracker Protocol]]
+- [[Client Protocol|Hotline Client Protocol]]
 - More to come.
