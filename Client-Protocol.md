@@ -42,7 +42,7 @@ Error Code | 4 | Used in replies (0 = OK).
 Total Size | 4 | Size of all data (all parts).
 Data Size | 4 | Size of data in **this** part (supports splitting).
 
-## Parameter List (Optional)
+### Parameter List (Optional)
 
 If a transaction carries parameters, the data section begins with:
 
